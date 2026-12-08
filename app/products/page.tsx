@@ -16,42 +16,42 @@ const products = [
     category: "CATEGORY ONE",
     description:
       "High-quality product designed for reliable performance and consistent results.",
-    image: "/products/product-1.jpg",
+    image: "/images/f1 (1).jpg",
   },
   {
     name: "Premium Product Two",
     category: "CATEGORY ONE",
     description:
       "Carefully selected and processed to meet demanding quality standards.",
-    image: "/products/product-2.jpg",
+    image: "/images/f1 (1).png",
   },
   {
     name: "Premium Product Three",
     category: "CATEGORY TWO",
     description:
       "A dependable solution for customers looking for quality and value.",
-    image: "/products/product-3.jpg",
+    image: "/images/f1 (2).png",
   },
   {
     name: "Premium Product Four",
     category: "CATEGORY TWO",
     description:
       "Premium-grade product suitable for domestic and international markets.",
-    image: "/products/product-4.jpg",
+    image: "/images/f1 (3).png",
   },
   {
     name: "Premium Product Five",
     category: "CATEGORY THREE",
     description:
       "Consistent quality, excellent presentation and reliable supply.",
-    image: "/products/product-5.jpg",
+    image: "/images/f1 (4).png",
   },
   {
     name: "Premium Product Six",
     category: "CATEGORY THREE",
     description:
       "Produced with attention to detail and a strong focus on quality.",
-    image: "/products/product-6.jpg",
+    image: "/images/f1 (5).png",
   },
 ];
 

@@ -249,13 +249,13 @@ export default function Hero() {
               <span className="ml-5">→</span>
             </Link>
 
-            <Link
+            {/* <Link
               href="/wholesale"
               className="inline-flex items-center justify-center rounded border border-[#a77b20] px-6 py-3 text-xs font-bold text-white transition hover:bg-[#a77b20]/10"
             >
               GET WHOLESALE QUOTE
               <span className="ml-5 text-[#e2ad38]">→</span>
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>

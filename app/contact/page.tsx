@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useForm, ValidationError } from "@formspree/react";
 
 export default function ContactPage() {
+  const [state, handleSubmit] = useForm("mqpbayag");
   return (
     <main className="min-h-screen bg-[#08090a] text-white">
       <Header />
@@ -60,9 +64,9 @@ export default function ContactPage() {
                 </p>
 
                 <p className="mt-3 text-sm leading-7 text-white/70">
-                  Your Company Address
-                  <br />
-                  Your City, State, India
+                  {/* Your Company Address
+                  <br /> */}
+                  Katak,Odisha, India
                 </p>
               </div>
 
@@ -73,7 +77,7 @@ export default function ContactPage() {
                 </p>
 
                 <p className="mt-3 text-sm text-white/70">
-                  +91 XXXXX XXXXX
+                  +91 7735633298
                 </p>
               </div>
 
@@ -84,7 +88,7 @@ export default function ContactPage() {
                 </p>
 
                 <p className="mt-3 text-sm text-white/70">
-                  info@yourcompany.com
+                 ssbrothers.odisha@gmail.com
                 </p>
               </div>
 
@@ -104,7 +108,7 @@ export default function ContactPage() {
           </div>
 
           {/* FORM */}
-          <div className="border border-white/10 bg-[#101213] p-6 sm:p-8 lg:p-10">
+          {/* <div className="border border-white/10 bg-[#101213] p-6 sm:p-8 lg:p-10">
             <div className="mb-8">
               <p className="text-xs font-bold tracking-[3px] text-[#dca92f]">
                 SEND AN ENQUIRY
@@ -237,7 +241,142 @@ export default function ContactPage() {
                 <span className="text-lg">→</span>
               </button>
             </form>
-          </div>
+          </div> */}
+          
+<div className="border border-white/10 bg-[#101213] p-6 sm:p-8 lg:p-10">
+  <div className="mb-8">
+    <p className="text-xs font-bold tracking-[3px] text-[#dca92f]">
+      SEND AN ENQUIRY
+    </p>
+
+    <h2 className="mt-3 text-2xl font-black uppercase sm:text-3xl">
+      Tell Us What You Need
+    </h2>
+  </div>
+
+  {state.succeeded ? (
+    <div className="border border-[#dca92f]/30 bg-[#dca92f]/10 p-8">
+      <h3 className="text-2xl font-black uppercase text-[#dca92f]">
+        Thank You!
+      </h3>
+      <p className="mt-3 text-sm leading-7 text-white/60">
+        Your enquiry has been submitted successfully.
+        Our team will get back to you soon.
+      </p>
+    </div>
+  ) : (
+    <form onSubmit={handleSubmit} className="space-y-6">
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label htmlFor="name" className="mb-2 block text-[10px] font-bold tracking-[1.5px] text-white/50">
+            YOUR NAME
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            placeholder="Enter your name"
+            className="w-full border border-white/10 bg-[#08090a] px-4 py-4 text-sm text-white outline-none placeholder:text-white/25 transition focus:border-[#dca92f]"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="company" className="mb-2 block text-[10px] font-bold tracking-[1.5px] text-white/50">
+            COMPANY
+          </label>
+          <input
+            id="company"
+            name="company"
+            type="text"
+            placeholder="Company name"
+            className="w-full border border-white/10 bg-[#08090a] px-4 py-4 text-sm text-white outline-none placeholder:text-white/25 transition focus:border-[#dca92f]"
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label htmlFor="email" className="mb-2 block text-[10px] font-bold tracking-[1.5px] text-white/50">
+            EMAIL ADDRESS
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            className="w-full border border-white/10 bg-[#08090a] px-4 py-4 text-sm text-white outline-none placeholder:text-white/25 transition focus:border-[#dca92f]"
+          />
+          <ValidationError prefix="Email" field="email" errors={state.errors} />
+        </div>
+
+        <div>
+          <label htmlFor="phone" className="mb-2 block text-[10px] font-bold tracking-[1.5px] text-white/50">
+            PHONE NUMBER
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="+91 XXXXX XXXXX"
+            className="w-full border border-white/10 bg-[#08090a] px-4 py-4 text-sm text-white outline-none placeholder:text-white/25 transition focus:border-[#dca92f]"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="subject" className="mb-2 block text-[10px] font-bold tracking-[1.5px] text-white/50">
+          SUBJECT
+        </label>
+
+        <select
+          id="subject"
+          name="subject"
+          defaultValue=""
+          required
+          className="w-full border border-white/10 bg-[#08090a] px-4 py-4 text-sm text-white outline-none transition focus:border-[#dca92f]"
+        >
+          <option value="" disabled>Select enquiry type</option>
+          <option value="Product Enquiry">Product Enquiry</option>
+          <option value="Wholesale / Bulk Order">Wholesale / Bulk Order</option>
+          <option value="Business Partnership">Business Partnership</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor="message" className="mb-2 block text-[10px] font-bold tracking-[1.5px] text-white/50">
+          MESSAGE
+        </label>
+
+        <textarea
+          id="message"
+          name="message"
+          rows={6}
+          required
+          placeholder="Tell us about your requirements..."
+          className="w-full resize-none border border-white/10 bg-[#08090a] px-4 py-4 text-sm text-white outline-none placeholder:text-white/25 transition focus:border-[#dca92f]"
+        />
+        <ValidationError prefix="Message" field="message" errors={state.errors} />
+      </div>
+
+      <ValidationError errors={state.errors} />
+
+      <button
+        type="submit"
+        disabled={state.submitting}
+        className="flex w-full items-center justify-center gap-4 bg-[#dca92f] px-6 py-4 text-xs font-black tracking-wide text-black transition hover:bg-[#efc35c] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {state.submitting ? "SENDING..." : "SEND ENQUIRY"}
+        <span className="text-lg">→</span>
+      </button>
+
+    </form>
+  )}
+</div>
+
         </div>
       </section>
 
